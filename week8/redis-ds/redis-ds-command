@@ -1,0 +1,161 @@
+Task 1:
+1.set name "Rohit"
+2. get name
+3.set name "Rahul"
+  get name
+4.del name
+  get name
+Task 2:
+1.set city "Delhi" nx
+2.set city "Pune" nx
+(nil)
+3.set city "Pune" xx
+OK
+4.set country "India" xx
+(nil)
+Task 3:
+ set country "India" xx
+(nil)
+1. SET message "Hello"
+OK
+2. append message " World"
+(integer) 11
+3.get message
+"Hello World"
+strlen message
+(integer) 11
+
+Task 4: 
+127.0.0.1:6379> set count 10
+OK
+127.0.0.1:6379> incr count
+(integer) 11
+127.0.0.1:6379> incrby count 5
+(integer) 16
+127.0.0.1:6379> decr count
+(integer) 15
+final will be 5
+
+Task 5:
+127.0.0.1:6379> set otp 3333 ex 60
+OK
+127.0.0.1:6379> ttl otp
+(integer) 48
+127.0.0.1:6379> persist otp
+(integer) 1
+127.0.0.1:6379> ttl otp
+(integer) -1
+127.0.0.1:6379> get otp
+"3333"
+127.0.0.1:6379> persist email
+(integer) 0
+
+List 
+Task 6:
+127.0.0.1:6379> rpush fruits "apple"
+(integer) 1
+127.0.0.1:6379> rpush fruits "banana" "mango"
+(integer) 3
+127.0.0.1:6379> lpush fruits orange
+(integer) 4
+(error) ERR wrong number of arguments for 'lrange' command
+127.0.0.1:6379> lrange fruits 0 -1
+1) "orange"
+2) "apple"
+3) "banana"
+4) "mango"
+127.0.0.1:6379> llen fruits
+(integer) 4
+
+Task 7:
+127.0.0.1:6379> lpop fruits
+"orange"
+127.0.0.1:6379> rpop fruits
+"mango"
+127.0.0.1:6379> lset fruits 0 "graphes"
+OK
+127.0.0.1:6379> lrange fruits 0 -1
+1) "graphes"
+2) "banana"
+
+Task 8:
+t1
+127.0.0.1:6379> blpop job 0
+
+t2
+127.0.0.1:6379> lpush job job1
+(integer) 1
+t1
+1) "job"
+2) "job1"
+(24.25s)
+
+Task 9:
+127.0.0.1:6379> lpush fruits mango
+(integer) 3
+127.0.0.1:6379> expire fruits 100
+(integer) 1
+127.0.0.1:6379> ttl fruits
+(integer) 93
+127.0.0.1:6379> persist fruits
+(integer) 1
+127.0.0.1:6379> lpush fruits orange
+(integer) 4
+127.0.0.1:6379> lrange fruits 0 -1
+1) "orange"
+2) "mango"
+3) "graphes"
+4) "banana"
+
+Task 10:
+127.0.0.1:6379> HSET student:1 name "Rohit" age 27 city "Bareilly"
+(integer) 3
+127.0.0.1:6379> HGET student:1 name
+"Rohit"
+127.0.0.1:6379> HGETALL student:1
+1) "name"
+2) "Rohit"
+3) "age"
+4) "27"
+5) "city"
+6) "Bareilly"
+
+Task 11:
+127.0.0.1:6379> HSET student:1 name "Rohit" age 27 city "Bareilly"
+(integer) 3
+127.0.0.1:6379> HGET student:1 name
+"Rohit"
+127.0.0.1:6379> HGETALL student:1
+1) "name"
+2) "Rohit"
+3) "age"
+4) "27"
+5) "city"
+6) "Bareilly"
+127.0.0.1:6379> HSET student:1 city "Hyderabad"
+(integer) 0
+127.0.0.1:6379> HINCRBY student:1 age 1
+(integer) 28
+127.0.0.1:6379> hset student:1 course "backend"
+(integer) 1
+127.0.0.1:6379> hdel student:1 age
+(integer) 1
+127.0.0.1:6379> hexists student:1 age
+(integer) 0
+
+Task 12
+127.0.0.1:6379> expire student:1 120
+(integer) 1
+127.0.0.1:6379> ttl student:1
+(integer) 106
+127.0.0.1:6379> persist student:1
+(integer) 1
+127.0.0.1:6379> HGETALL student:1
+1) "name"
+2) "Rohit"
+3) "city"
+4) "Hyderabad"
+5) "course"
+6) "backend"
+127.0.0.1:6379> del student:1
+(integer) 1
